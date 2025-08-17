@@ -367,14 +367,14 @@ const projectsData = {
 };
 
 interface PageProps {
-  params: {
+  params: Promise<{
     id: string;
-  };
+  }>;
 }
 
-export default function ProjectPage({ params }: PageProps) {
-  const project =
-    projectsData[parseInt(params.id) as keyof typeof projectsData];
+export default async function ProjectPage({ params }: PageProps) {
+  const { id } = await params;
+  const project = projectsData[parseInt(id) as keyof typeof projectsData];
 
   if (!project) {
     notFound();
