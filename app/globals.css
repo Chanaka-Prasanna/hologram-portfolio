@@ -1,26 +1,125 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #050a1a;
+  --fg: #e8edf5;
+  --muted: #aab3c5;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg);
+  --color-foreground: var(--fg);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body,
+:root {
+  height: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: radial-gradient(
+      1200px 800px at 20% 10%,
+      rgba(0, 229, 255, 0.08),
+      transparent 60%
+    ),
+    radial-gradient(
+      1000px 700px at 80% 20%,
+      rgba(155, 92, 255, 0.08),
+      transparent 60%
+    ),
+    radial-gradient(
+      900px 600px at 50% 80%,
+      rgba(182, 255, 59, 0.05),
+      transparent 60%
+    ),
+    var(--bg);
+  color: var(--fg);
+}
+
+/* Holographic background slow shift */
+.holo-gradient {
+  position: fixed;
+  inset: -10%;
+  z-index: -1;
+  background: conic-gradient(
+    from 180deg at 50% 50%,
+    rgba(0, 229, 255, 0.12),
+    rgba(155, 92, 255, 0.12),
+    rgba(255, 31, 106, 0.12),
+    rgba(182, 255, 59, 0.12),
+    rgba(0, 229, 255, 0.12)
+  );
+  filter: blur(80px) saturate(120%);
+  animation: hue 40s linear infinite;
+  opacity: 0.55;
+}
+@keyframes hue {
+  to {
+    filter: hue-rotate(360deg) blur(80px) saturate(120%);
+  }
+}
+
+/* 3D tilt helpers */
+.tilt {
+  transform: perspective(900px) rotateX(var(--rx, 0deg))
+    rotateY(var(--ry, 0deg)) translateZ(0);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Focus ring for accessibility */
+.focus-outline:focus {
+  outline: 2px solid #00e5ff;
+  outline-offset: 2px;
+}
+
+/* Input ripple on focus */
+.input-ripple {
+  position: relative;
+  overflow: hidden;
+}
+.input-ripple:focus::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  animation: ripple 600ms ease-out;
+  background: radial-gradient(
+    circle at center,
+    rgba(0, 229, 255, 0.25),
+    transparent 40%
+  );
+}
+
+/* Reduce continuous motion if user prefers */
+@media (prefers-reduced-motion: reduce) {
+  .holo-gradient {
+    animation: none;
+  }
+  .animate-float,
+  .animate-spectrum,
+  .animate-flicker {
+    animation: none !important;
+  }
+}
+
+/* Line clamp utilities */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Smooth scrolling for anchor links */
+html {
+  scroll-behavior: smooth;
 }
